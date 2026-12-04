@@ -1,0 +1,25 @@
+@font-face {
+  font-family: Neogreoteek;
+  src: url(./Neogrotesk-Sans-Font-Family/Demo_Fonts/Fontspring-DEMO-neogroteskess-regular.otf);
+}
+@font-face {
+  font-family: editorial;
+  src: url(./the-letter-editorial-font/The-Letter-Editorial-DEMO-BF6863ea8c8b4a1.ttf);
+}
+
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  background-color: #f2f2f2;
+  padding: 5px 10px;
+}
+
+
+

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/4.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/4.0.0/uicons-bold-rounded/css/uicons-bold-rounded.css"
+    />
+
+    <title>Task Manager</title>
+  </head>
+
+  <body
+    class="bg-[#f2f2f2] px-4 sm:px-6 md:px-8 py-4 md:py-6 relative h-dvh flex flex-col overflow-hidden"
+  >
+    <header
+      class="w-full max-w-md sm:max-w-xl md:max-w-2xl lg:max-w-3xl mx-auto shrink-0"
+    >
+      <section class="flex justify-between items-center py-1.5">
+        <article class="flex flex-col">
+          <p class="text-xl sm:text-2xl md:text-3xl font-serif">Hey, Ayush</p>
+          <p class="text-base sm:text-lg md:text-xl text-neutral-700">
+            Let's Make progress today!
+          </p>
+        </article>
+        <div
+          class="bg-white flex items-center justify-center px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-2xl shadow-lg shadow-black/20"
+        >
+          <i class="ri-sun-fill text-2xl sm:text-3xl"></i>
+        </div>
+      </section>
+    </header>
+
+    <main
+      class="mt-4 sm:mt-5 w-full max-w-md sm:max-w-xl md:max-w-2xl lg:max-w-3xl mx-auto flex-1 flex flex-col min-h-0 pb-24 sm:pb-28"
+    >
+      <section
+        id="weekstrip"
+        class="w-full bg-white rounded-3xl px-4 sm:px-6 py-4 flex justify-between sm:justify-around gap-2 sm:gap-4 overflow-x-auto shrink-0"
+      >
+        <article
+          class="flex flex-col gap-1 items-center w-fit px-4 font-bold py-1 rounded-2xl"
+        >
+          <p class="text-sm text-gray-500">Thu</p>
+          <p class="text-lg">3</p>
+        </article>
+      </section>
+
+      <section
+        id="hero-content"
+        class="w-full bg-white rounded-3xl mt-4 px-3 sm:px-6 pt-5 pb-4 flex flex-col flex-1 min-h-0 overflow-hidden"
+      >
+        <article
+          class="grid grid-cols-3 bg-gray-200 rounded-full gap-1 p-1 shrink-0"
+          id="navigateTool"
+        >
+          <div
+            id="todo"
+            class="navigateTab bg-gray-200 text-gray-500 rounded-full py-2.5 sm:py-3 text-sm sm:text-base flex items-center justify-center cursor-pointer"
+          >
+            To do
+          </div>
+          <div
+            id="completed"
+            class="navigateTab bg-gray-200 text-gray-500 rounded-full py-2.5 sm:py-3 text-sm sm:text-base flex items-center justify-center cursor-pointer"
+          >
+            Completed
+          </div>
+          <div
+            id="pending"
+            class="navigateTab bg-gray-200 text-gray-500 rounded-full py-2.5 sm:py-3 text-sm sm:text-base flex items-center justify-center cursor-pointer"
+          >
+            Pending
+          </div>
+        </article>
+
+        <article
+          id="dispTask"
+          class="mt-5 border-t border-gray-300 py-4 flex-1 overflow-y-auto"
+        ></article>
+      </section>
+    </main>
+
+    <section
+      id="menu"
+      class="flex w-full gap-3 sm:gap-4 fixed left-0 bottom-5 sm:bottom-7 px-4 items-center justify-center z-10"
+    >
+      <div
+        class="flex items-center gap-1 sm:gap-3 bg-gray-200/95 backdrop-blur-xs py-1.5 rounded-full px-2.5 sm:px-4 shadow-sm"
+        id="menuNav"
+      >
+        <article
+          class="menuTab text-neutral-600 px-3 sm:px-4 py-2 rounded-full text-sm sm:text-base cursor-pointer"
+        >
+          <i class="ri-home-3-fill"></i>&nbsp;Home
+        </article>
+        <article
+          class="menuTab text-neutral-600 px-3 sm:px-4 py-2 rounded-full text-sm sm:text-base cursor-pointer"
+        >
+          <i class="ri-signal-cellular-3-fill"></i>&nbsp;Insights
+        </article>
+        <article
+          class="menuTab text-neutral-600 px-3 sm:px-4 py-2 rounded-full text-sm sm:text-base cursor-pointer"
+        >
+          <i class="ri-user-5-fill"></i>&nbsp;Profile
+        </article>
+      </div>
+
+      <button
+        id="addTask"
+        class="bg-black text-white px-4.5 py-3.5 sm:px-5 sm:py-4 rounded-full shadow-md active:scale-90 transition-transform duration-100 ease-linear cursor-pointer"
+      >
+        <i class="ri-add-large-line"></i>
+      </button>
+    </section>
+
+    <form
+      id="taskForm"
+      class="hidden fixed bg-white bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md sm:max-w-xl md:max-w-2xl px-5 sm:px-8 flex flex-col gap-3 sm:gap-4 rounded-t-4xl pt-6 pb-10 sm:pb-12 shadow-2xl z-20"
+    >
+      <div class="flex flex-col gap-1">
+        <label for="taskName" class="text-lg sm:text-xl font-semibold"
+          >Task
+        </label>
+        <input
+          type="text"
+          name="taskName"
+          id="taskName"
+          required
+          placeholder="Enter you task..."
+          class="placeholder:font-semibold placeholder:text-sm border rounded-lg px-3 py-2 w-full"
+        />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="taskDate" class="text-lg sm:text-xl font-semibold"
+          >Due Date
+        </label>
+        <input
+          type="date"
+          name="taskDate"
+          id="taskDate"
+          required
+          class="placeholder:font-semibold placeholder:text-sm border rounded-lg px-3 py-2 w-full"
+        />
+      </div>
+      <button
+        class="w-full bg-black text-white py-2.5 sm:py-3 rounded-lg text-base sm:text-lg active:scale-95 transition-transform duration-100 ease-linear cursor-pointer"
+      >
+        Add Task
+      </button>
+    </form>
+
+    <footer></footer>
+    <script src="./script.js"></script>
+  </body>
+</html>
